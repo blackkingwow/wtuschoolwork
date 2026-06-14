@@ -1,0 +1,16 @@
+# 模型权重（太大）
+*.pt
+# 数据集
+小目标检测数据集/
+# 训练输出
+runs/
+results/
+# 模板文件
+报告模板.*
+要求.txt
+# Python缓存
+__pycache__/
+*.pyc
+# 临时文件
+*.tmp
+.claude/

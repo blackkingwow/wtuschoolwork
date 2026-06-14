@@ -1,0 +1,47 @@
+小目标检测对比实验 — 程序说明文件
+=====================================
+
+一、程序所在目录
+    所有源程序位于：
+    D:\D'sdesk\ai编程\schoolwork\人工智能\大作业\
+
+二、主程序文件名
+    1. train_all.py  — 训练脚本（主程序1）
+    2. eval_all.py   — 评估脚本（主程序2）
+
+三、运行环境要求
+    1. Python 3.10+
+    2. PyTorch 2.0+ (CUDA版本推荐)
+    3. ultralytics >= 8.0
+    4. NVIDIA GPU (推荐8GB显存以上)
+    5. 其他依赖：numpy, pillow
+
+四、运行说明
+    1. 训练脚本运行方式：
+       在命令行中进入程序目录，执行：
+       python train_all.py
+       该脚本将依次训练YOLOv8n（12轮）、YOLOv8s（10轮）、YOLOv8m（8轮）
+       训练耗时约25分钟，训练结果保存在 runs/detect/ 目录下
+
+    2. 评估脚本运行方式：
+       在命令行中进入程序目录，执行：
+       python eval_all.py
+       该脚本将加载训练好的模型，在测试集上计算各项指标
+       评估结果保存在 results/ 目录下，包括：
+       - metrics.json：指标汇总
+       - results/YOLOv8n/：YOLOv8n可视化结果
+       - results/YOLOv8s/：YOLOv8s可视化结果
+       - results/YOLOv8m/：YOLOv8m可视化结果
+
+五、输出文件说明
+    - runs/detect/yolov8n_tinyperson/weights/best.pt  — YOLOv8n最佳权重
+    - runs/detect/yolov8s_tinyperson/weights/best.pt  — YOLOv8s最佳权重
+    - runs/detect/yolov8m_tinyperson/weights/best.pt  — YOLOv8m最佳权重
+    - results/metrics.json — 所有模型的评估指标（JSON格式）
+    - 实验报告.md — 完整的实验报告
+
+六、注意事项
+    1. 请确保数据集放置于正确路径（详见data.yaml配置）
+    2. 由于网络环境限制，预训练权重需手动下载并放置于程序目录
+       （当前已包含yolov8n.pt、yolov8s.pt、yolov8m.pt）
+    3. 评估脚本已包含网络连接问题的处理（monkey-patch）

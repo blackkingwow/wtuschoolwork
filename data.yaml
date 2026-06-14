@@ -1,0 +1,8 @@
+path: D:\D'sdesk\ai编程\schoolwork\人工智能\大作业\小目标检测数据集\小目标检测数据集
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: earth_person
+  1: sea_person
